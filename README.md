@@ -2,7 +2,7 @@
 
 Why ESG ratings disagree, shown on 18 energy companies ranked under 144 sustainability formulas.
 
-**Live:** https://contested-flax.vercel.app
+**Live:** https://contested-esg.vercel.app
 
 Every ESG rating hides a formula. Contested runs all 144 combinations of five reasonable choices on the same public data and shows how far each company moves. Halliburton comes first under 12 of them and last under 16.
 

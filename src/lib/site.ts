@@ -1,6 +1,5 @@
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
-
-export const SITE_URL = host ? `https://${host}` : 'http://localhost:4840'
+/** The one address search engines should know, whichever address the page is opened on. */
+export const SITE_URL = 'https://contested-esg.vercel.app'
 export const SITE_TITLE = 'Why ESG ratings disagree: 144 formulas tested | Contested'
 export const SITE_DESCRIPTION =
   'ESG ratings disagree mostly because agencies measure differently. See 18 energy companies ranked under 144 formulas, then pick your own.'
