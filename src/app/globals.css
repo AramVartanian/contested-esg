@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* Room for a sticky scroll scene, and motion is welcome. Same query as SCENE_QUERY in lib/story.ts. */
+@custom-variant scene (@media (min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference));
+@custom-variant compact (@media (max-width: 63.99rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference));
+/* Low laptop screens, where the method scene needs tighter spacing to fit. */
+@custom-variant low (@media (min-width: 64rem) and (max-height: 48rem));
+
+/* Tokens. The contract is DESIGN.md. */
+:root {
+  --ground: oklch(0.978 0.005 165);
+  --surface: oklch(1 0 0);
+  --ink: oklch(0.2 0.02 168);
+  --muted: oklch(0.46 0.02 168);
+  --line: oklch(0.2 0.02 168 / 0.13);
+  --tint: oklch(0.945 0.012 165);
+
+  /* Two data colours */
+  --stands: oklch(0.47 0.095 165);
+  --improved: oklch(0.66 0.175 48);
+  /* The same two on deep green */
+  --stands-on-panel: oklch(0.92 0.06 165);
+  --improved-on-panel: oklch(0.76 0.16 55);
+  /* The middle cause in the problem scene */
+  --scope: oklch(0.72 0.075 165);
+
+  --deep: oklch(0.29 0.055 167);
+
+  /* Loose squares, the texture along both sides of coloured areas */
+  --pixel-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='336'%3E%3Cpath fill-opacity='1' d='M84 0h11v11h-11zM112 0h11v11h-11zM140 0h11v11h-11zM294 0h11v11h-11zM126 14h11v11h-11zM140 14h11v11h-11zM112 28h11v11h-11zM308 28h11v11h-11zM84 42h11v11h-11zM140 42h11v11h-11zM140 56h11v11h-11zM266 56h11v11h-11zM56 70h11v11h-11zM70 70h11v11h-11zM126 70h11v11h-11zM140 70h11v11h-11zM196 70h11v11h-11zM112 84h11v11h-11zM182 84h11v11h-11zM154 98h11v11h-11zM168 98h11v11h-11zM154 126h11v11h-11zM182 140h11v11h-11zM224 140h11v11h-11zM98 182h11v11h-11zM140 182h11v11h-11zM196 182h11v11h-11zM280 182h11v11h-11zM126 196h11v11h-11zM252 196h11v11h-11zM84 210h11v11h-11zM210 210h11v11h-11zM238 210h11v11h-11zM196 224h11v11h-11zM196 238h11v11h-11zM280 238h11v11h-11zM0 252h11v11h-11zM14 252h11v11h-11zM224 252h11v11h-11zM126 266h11v11h-11zM266 266h11v11h-11zM14 280h11v11h-11zM322 280h11v11h-11zM0 294h11v11h-11zM196 294h11v11h-11zM154 308h11v11h-11zM168 308h11v11h-11zM280 308h11v11h-11zM154 322h11v11h-11z'/%3E%3Cpath fill-opacity='0.55' d='M14 0h11v11h-11zM42 0h11v11h-11zM154 0h11v11h-11zM196 0h11v11h-11zM0 14h11v11h-11zM14 14h11v11h-11zM56 14h11v11h-11zM42 28h11v11h-11zM84 28h11v11h-11zM112 42h11v11h-11zM126 42h11v11h-11zM168 42h11v11h-11zM224 42h11v11h-11zM42 56h11v11h-11zM56 56h11v11h-11zM28 70h11v11h-11zM98 70h11v11h-11zM154 70h11v11h-11zM168 70h11v11h-11zM238 70h11v11h-11zM294 70h11v11h-11zM28 84h11v11h-11zM42 84h11v11h-11zM98 84h11v11h-11zM154 84h11v11h-11zM280 84h11v11h-11zM0 112h11v11h-11zM112 112h11v11h-11zM196 112h11v11h-11zM322 112h11v11h-11zM0 126h11v11h-11zM14 126h11v11h-11zM56 126h11v11h-11zM140 126h11v11h-11zM28 140h11v11h-11zM210 140h11v11h-11zM252 140h11v11h-11zM28 154h11v11h-11zM42 168h11v11h-11zM56 168h11v11h-11zM84 168h11v11h-11zM112 168h11v11h-11zM168 168h11v11h-11zM210 168h11v11h-11zM0 182h11v11h-11zM56 182h11v11h-11zM252 182h11v11h-11zM322 182h11v11h-11zM56 196h11v11h-11zM112 196h11v11h-11zM168 196h11v11h-11zM224 196h11v11h-11zM14 210h11v11h-11zM56 210h11v11h-11zM70 210h11v11h-11zM182 210h11v11h-11zM280 210h11v11h-11zM322 210h11v11h-11zM210 224h11v11h-11zM224 224h11v11h-11zM266 224h11v11h-11zM280 224h11v11h-11zM56 238h11v11h-11zM308 238h11v11h-11zM182 252h11v11h-11zM308 252h11v11h-11zM140 266h11v11h-11zM168 266h11v11h-11zM56 280h11v11h-11zM238 280h11v11h-11zM252 280h11v11h-11zM126 294h11v11h-11zM154 294h11v11h-11zM0 308h11v11h-11zM42 308h11v11h-11zM224 308h11v11h-11zM322 308h11v11h-11zM168 322h11v11h-11zM266 322h11v11h-11z'/%3E%3Cpath fill-opacity='0.25' d='M0 0h11v11h-11zM70 0h11v11h-11zM210 0h11v11h-11zM266 0h11v11h-11zM322 0h11v11h-11zM28 14h11v11h-11zM98 14h11v11h-11zM154 14h11v11h-11zM196 14h11v11h-11zM238 14h11v11h-11zM280 14h11v11h-11zM14 28h11v11h-11zM56 28h11v11h-11zM182 28h11v11h-11zM42 42h11v11h-11zM56 42h11v11h-11zM182 42h11v11h-11zM196 42h11v11h-11zM308 42h11v11h-11zM322 42h11v11h-11zM0 56h11v11h-11zM70 56h11v11h-11zM84 56h11v11h-11zM126 56h11v11h-11zM154 56h11v11h-11zM168 56h11v11h-11zM0 70h11v11h-11zM14 70h11v11h-11zM84 70h11v11h-11zM112 70h11v11h-11zM182 70h11v11h-11zM252 70h11v11h-11zM266 70h11v11h-11zM280 70h11v11h-11zM56 84h11v11h-11zM70 84h11v11h-11zM252 84h11v11h-11zM266 84h11v11h-11zM0 98h11v11h-11zM14 98h11v11h-11zM112 98h11v11h-11zM140 98h11v11h-11zM182 98h11v11h-11zM196 98h11v11h-11zM294 98h11v11h-11zM308 98h11v11h-11zM322 98h11v11h-11zM14 112h11v11h-11zM224 112h11v11h-11zM266 112h11v11h-11zM280 112h11v11h-11zM112 126h11v11h-11zM266 126h11v11h-11zM280 126h11v11h-11zM294 126h11v11h-11zM308 126h11v11h-11zM0 140h11v11h-11zM14 140h11v11h-11zM56 140h11v11h-11zM308 140h11v11h-11zM56 154h11v11h-11zM70 154h11v11h-11zM322 154h11v11h-11zM98 168h11v11h-11zM252 168h11v11h-11zM280 168h11v11h-11zM42 182h11v11h-11zM70 182h11v11h-11zM154 182h11v11h-11zM266 182h11v11h-11zM308 182h11v11h-11zM42 196h11v11h-11zM294 196h11v11h-11zM0 210h11v11h-11zM42 210h11v11h-11zM98 210h11v11h-11zM112 210h11v11h-11zM126 210h11v11h-11zM154 210h11v11h-11zM196 210h11v11h-11zM224 210h11v11h-11zM56 224h11v11h-11zM112 224h11v11h-11zM168 224h11v11h-11zM182 224h11v11h-11zM252 224h11v11h-11zM0 238h11v11h-11zM14 238h11v11h-11zM28 238h11v11h-11zM84 238h11v11h-11zM140 238h11v11h-11zM168 238h11v11h-11zM182 238h11v11h-11zM210 238h11v11h-11zM252 238h11v11h-11zM294 238h11v11h-11zM322 238h11v11h-11zM28 252h11v11h-11zM42 252h11v11h-11zM140 252h11v11h-11zM154 252h11v11h-11zM112 266h11v11h-11zM154 266h11v11h-11zM42 280h11v11h-11zM70 280h11v11h-11zM98 280h11v11h-11zM154 280h11v11h-11zM266 280h11v11h-11zM294 280h11v11h-11zM14 294h11v11h-11zM70 294h11v11h-11zM266 294h11v11h-11zM280 294h11v11h-11zM308 294h11v11h-11zM112 308h11v11h-11zM210 308h11v11h-11zM238 308h11v11h-11zM252 308h11v11h-11zM42 322h11v11h-11zM56 322h11v11h-11zM70 322h11v11h-11zM112 322h11v11h-11zM140 322h11v11h-11zM196 322h11v11h-11zM224 322h11v11h-11zM238 322h11v11h-11zM280 322h11v11h-11z'/%3E%3C/svg%3E");
+
+  --radius-panel: 1.75rem;
+  --radius-card: 1.5rem;
+
+  --gradient-panel:
+    radial-gradient(70% 60% at 20% 0%, oklch(0.47 0.085 170 / 0.95), transparent 70%),
+    radial-gradient(60% 70% at 90% 20%, oklch(0.4 0.075 150 / 0.85), transparent 70%),
+    linear-gradient(180deg in oklch, oklch(0.36 0.065 166), oklch(0.22 0.04 172));
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --ease-out-soft: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 160ms;
+  --dur-slide: 520ms;
+  --dur-squares: 700ms;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-tint: var(--tint);
+  --color-stands: var(--stands);
+  --color-improved: var(--improved);
+  --font-sans: var(--font-funnel-sans), system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, select { font: inherit; color: inherit; cursor: pointer; }
+  ::selection { background: oklch(0.47 0.095 165 / 0.22); }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+}
+
+@layer components {
+  .shell { max-width: 70rem; margin-inline: auto; padding-inline: clamp(1.25rem, 4.5vw, 4rem); }
+  .nums { font-variant-numeric: tabular-nums lining-nums; }
+
+  .panel { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--radius-panel); background: var(--gradient-panel); color: #fff; }
+  .panel :focus-visible { outline-color: #fff; }
+  .panel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: var(--grain); opacity: 0.22; mix-blend-mode: overlay; }
+
+  .card { border-radius: var(--radius-card); border: 1px solid var(--line); background: var(--surface); }
+
+  /* A rounded stretch of colour. No overflow rule here: the 144 scene inside one of them is sticky. */
+  .band { position: relative; isolation: isolate; border-radius: var(--radius-panel); background: var(--band); color: var(--ink); }
+  .band-tint { --pixel: var(--stands); --pixel-strength: 0.13; --band: oklch(0.925 0.022 165); --tint: oklch(0.885 0.026 165); --muted: oklch(0.42 0.02 168); }
+  .band-deep {
+    --band: linear-gradient(180deg in oklch, oklch(0.34 0.065 166), var(--deep) 40rem, oklch(0.25 0.045 170));
+    --pixel: oklch(0.8 0.09 165);
+    --pixel-strength: 0.16;
+    --ink: oklch(1 0 0);
+    --muted: oklch(1 0 0 / 0.75);
+    --line: oklch(1 0 0 / 0.2);
+    --stands: var(--stands-on-panel);
+    --improved: var(--improved-on-panel);
+    --tint: oklch(1 0 0 / 0.16);
+  }
+  /* Frame for a picture on deep green, where a white card would be too loud. */
+  .frame { border-radius: var(--radius-card); border: 1px solid var(--line); background: oklch(1 0 0 / 0.05); }
+
+  /* Squares scattered along the left and right edge, fading out before the text. */
+  .pixels::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background: var(--pixel, oklch(0.8 0.09 165));
+    opacity: var(--pixel-strength, 0.16);
+    mask: var(--pixel-tile), linear-gradient(90deg, #000, transparent 24%, transparent 76%, #000);
+    mask-composite: intersect;
+  }
+
+  .link { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-fast) ease-out; }
+
+  @media (hover: hover) {
+    .link:hover { text-decoration-color: currentColor; }
+    .rank-row:hover, .range-row:hover, .paper:hover { background: var(--tint); }
+  }
+
+  .cause-label { transition: opacity 300ms ease-out; }
+  .cause-bars[data-sorted="false"] .cause-label { opacity: 0; }
+  .choice { transition: color 300ms ease-out; }
+  .choice[data-made="false"] { color: var(--muted); }
+  .choice > span { transition: opacity 300ms ease-out; }
+  .choice[data-made="false"] > span { opacity: 0; }
+
+  /* Round buttons. Icon and text keep the same distance to the edge. */
+  .btn {
+    --h: 2.875rem;
+    --pad: 1.3em;
+    --icon: 1.125rem;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+    height: var(--h);
+    border-radius: 999px;
+    padding-inline: var(--pad);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: background-color var(--dur-fast) ease-out, color var(--dur-fast) ease-out;
+  }
+  .btn > svg { width: var(--icon); height: var(--icon); flex: none; }
+  .btn-sm { --h: 2.25rem; --pad: 1.05em; --icon: 1rem; font-size: 0.875rem; }
+  .btn-sm::after { content: ""; position: absolute; inset: -4px 0; }
+  .btn-light { background: #fff; color: var(--ink); }
+  .btn-light:hover { background: rgb(255 255 255 / 0.88); }
+  .btn-glass { background: rgb(255 255 255 / 0.12); color: #fff; }
+  .btn-glass:hover { background: rgb(255 255 255 / 0.2); }
+  .btn-ink { background: var(--ink); color: #fff; }
+  .btn-ink:hover { background: oklch(0.32 0.03 168); }
+  .btn-tint { background: var(--tint); }
+  .btn-tint:hover { background: oklch(0.91 0.018 165); }
+
+  /* One square is one formula. Squares glide to their new column. */
+  .square { transition: transform var(--dur-squares) var(--ease-glide), opacity var(--dur-fast) ease-out; }
+
+  .rank-row { transition: transform var(--dur-slide) var(--ease-glide); }
+  .rank-mark { transition: left var(--dur-slide) var(--ease-glide); }
+
+  .more > summary { list-style: none; cursor: pointer; }
+  .more > summary::-webkit-details-marker { display: none; }
+  .more > summary svg { transition: transform var(--dur-fast) ease-out; }
+  .more[open] > summary svg { transform: rotate(180deg); }
+
+  .arrive { animation: arrive 900ms var(--ease-out-soft) both; animation-delay: var(--arrive-delay, 0s); }
+}
+
+@keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+
+@media print {
+  [data-reveal], [data-grow] { opacity: 1 !important; transform: none !important; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arrive { animation: none; }
+  .square, .rank-row, .rank-mark, .cause-label, .choice, .btn, .more > summary svg { transition: none; }
+}

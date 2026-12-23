@@ -1,0 +1,19 @@
+Copyright (c) 2026 Aram Vartanian. All rights reserved.
+
+This repository is published so that its code can be read and tried out on
+your own computer. No licence is granted to use it for anything else, or to
+copy, modify, merge, publish, distribute, sublicense, deploy or sell the
+software or any part of it, or to create derivative works from it, without
+prior written permission from the copyright holder.
+
+Viewing the code on GitHub, and forking it on GitHub only as far as the
+GitHub Terms of Service require, does not grant any of the rights above.
+
+The underlying figures come from the US Environmental Protection Agency, the
+Occupational Safety and Health Administration and filings with the Securities
+and Exchange Commission. The Funnel Display and Funnel Sans fonts are licensed
+under the SIL Open Font License 1.1, see src/app/fonts/OFL.txt.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY ARISING FROM THE SOFTWARE OR ITS USE.

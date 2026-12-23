@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.vercel
+graphify-out
+.impeccable
+
+# downloaded public source files
+/data/raw/
