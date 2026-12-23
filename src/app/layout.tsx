@@ -27,6 +27,8 @@ export const metadata: Metadata = {
   applicationName: 'Contested',
   authors: [{ name: 'Aram Vartanian' }],
   alternates: { canonical: '/' },
+  // Proves to Google Search Console who owns the site. Public by design, keep it.
+  verification: { google: 'Yn0_a49hWQQ0gEl3CA51RhZXSbTeAvxr43_-8x0_ve4' },
   openGraph: { type: 'website', url: '/', siteName: 'Contested', title: SITE_TITLE, description: SITE_DESCRIPTION, locale: 'en_US' },
   twitter: { card: 'summary_large_image', title: SITE_TITLE, description: SITE_DESCRIPTION },
 }
