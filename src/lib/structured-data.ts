@@ -24,7 +24,7 @@ export const PAPERS = [
   },
 ] as const
 
-const AUTHOR = { '@type': 'Person', name: 'Aram Vartanian', url: LINKS.personalSite, sameAs: [LINKS.linkedin] } as const
+const AUTHOR = { '@type': 'Person', name: 'Aram Vartanian', url: LINKS.github, sameAs: [LINKS.linkedin] } as const
 
 /** Describes the page to search engines. Everything in here is also visible on the page. */
 export const STRUCTURED_DATA = {

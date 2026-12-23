@@ -9,6 +9,7 @@ export const PUBLISHED = '2026-12-23'
 export const UPDATED = '2026-12-23'
 
 export const LINKS = {
-  personalSite: 'https://aram-site.vercel.app',
+  github: 'https://github.com/AramVartanian',
+  code: 'https://github.com/AramVartanian/contested-esg',
   linkedin: 'https://www.linkedin.com/in/aramvartanian1',
 } as const

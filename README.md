@@ -8,7 +8,7 @@ Every ESG rating hides a formula. Contested runs all 144 combinations of five re
 
 You can pick your own formula on the page, or find the one that makes a company look best.
 
-Our team built Contested in 24 hours at ETHack 2026 at ETH Zürich, for a challenge set by Citadel. This version runs on public data and is by [Aram Vartanian](https://aram-site.vercel.app).
+Our team built Contested in 24 hours at ETHack 2026 at ETH Zürich, for a challenge set by Citadel. This version runs on public data and is by [Aram Vartanian](https://github.com/AramVartanian).
 
 ## The 144 formulas
 

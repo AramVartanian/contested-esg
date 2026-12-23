@@ -1,4 +1,4 @@
-import { ArrowTopRightIcon, ArrowUpIcon, LinkedInLogoIcon } from '@radix-ui/react-icons'
+import { ArrowUpIcon, GitHubLogoIcon, LinkedInLogoIcon } from '@radix-ui/react-icons'
 
 import { LINKS } from '@/lib/site'
 import { Logo } from './Logo'
@@ -54,9 +54,9 @@ export function Closing() {
               <ArrowUpIcon aria-hidden="true" />
               <span>Pick a formula</span>
             </a>
-            <a href={LINKS.personalSite} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
-              <span>Aram Vartanian</span>
-              <ArrowTopRightIcon aria-hidden="true" />
+            <a href={LINKS.code} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
+              <GitHubLogoIcon aria-hidden="true" />
+              <span>Code</span>
             </a>
             <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="btn btn-glass">
               <LinkedInLogoIcon aria-hidden="true" />
